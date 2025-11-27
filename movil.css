@@ -1,0 +1,60 @@
+@media (max-width: 900px) {
+
+  .seccion_equipo{
+    background: var(--color-fondo-izquierda);
+    padding: 40px 0 0;
+  }
+
+  .seccion_equipo_contenido{
+    grid-template-columns: 1fr;
+  }
+
+  .columna_texto{
+    padding: 10px 20px 30px;
+  }
+
+  .boton_modal{
+    display: table;
+    margin: 26px auto 0;
+  }
+
+  .columna_personas{
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px 50px;
+
+    background-color: var(--color-fondo-derecha);
+    margin: 0 -20px;
+  }
+
+  .tarjeta_persona{
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 600px){
+
+  .ancho{
+    padding: 0 18px;
+  }
+
+  .titulo_principal{
+    font-size: 26px;
+  }
+
+  .parrafo_intro,
+  .parrafo_cuerpo{
+    font-size: 13px;
+  }
+
+  .contenedor_foto{
+    width: 150px;
+    height: 150px;
+  }
+
+  .ventana_modal{
+    width: 94%;
+    padding: 24px 18px 20px;
+  }
+}

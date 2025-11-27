@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RoyalVillas | Nuestro equipo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movil.css">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="ancho">
+      <div class="barra_superior">
+        <div class="logo_sitio">
+          <img src="imagenes/logo.jpg" alt="RoyalVillas spa resort and hotel">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="seccion_equipo">
+      <div class="ancho seccion_equipo_contenido">
+
+        <div class="columna_texto">
+          <p class="texto_pequeno">Our Team</p>
+          <h1 class="titulo_principal">A Dedicated Team of Experts</h1>
+
+          <p class="parrafo_intro">
+            Passion, experience and a fierce commitment to education are the
+            cornerstones of our success in the beauty industry.
+          </p>
+
+          <p class="parrafo_cuerpo">
+            We believe that being the largest SPA in the area is not enough in itself
+            to satisfy the needs of our customers. For this reason we have built up
+            a staff of specialized professionals who are proud to welcome you to our hotel,
+            present What We Do, listen to your needs and guarantee well-being and relaxation
+            during your stay at our SPA Resort.
+          </p>
+
+          <p class="parrafo_cuerpo">
+            Everyone in our team is a certified specialist capable of delivering a unique
+            service of high quality you won’t find anywhere else in modern spa and resort industry.
+          </p>
+
+          <button id="boton_modal" class="boton_modal">
+            <span>MODAL</span>
+            <span class="icono_modal"><i class="fas fa-list-alt"></i></span>
+          </button>
+        </div>
+
+        <div class="columna_personas">
+          <article class="tarjeta_persona">
+            <div class="contenedor_foto">
+              <img src="imagenes/foto1.jpg" alt="Jessica Cooper" class="foto_persona">
+            </div>
+            <h3 class="nombre_persona">Jessica Cooper</h3>
+            <p class="cargo_persona">Esthetician</p>
+
+            <div class="redes_persona">
+              <a href="#" class="icono_red"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icono_red"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="icono_red"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+
+            <button class="boton_contacto">GET IN TOUCH</button>
+          </article>
+
+          <article class="tarjeta_persona">
+            <div class="contenedor_foto">
+              <img src="imagenes/foto2.jpg" alt="Robert Wagner" class="foto_persona">
+            </div>
+            <h3 class="nombre_persona">Robert Wagner</h3>
+            <p class="cargo_persona">Hairdresser</p>
+
+            <div class="redes_persona">
+              <a href="#" class="icono_red"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icono_red"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="icono_red"><i class="fab fa-google"></i></a>
+            </div>
+
+            <button class="boton_contacto">GET IN TOUCH</button>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="franja_inferior"></div>
+
+  <div id="modal" class="fondo_modal">
+    <div class="ventana_modal">
+      <button id="cerrar_modal" class="boton_cerrar_modal">&times;</button>
+
+      <h2 class="titulo_modal">Contact Us</h2>
+      <p class="parrafo_modal">
+        If you have any questions concerning our services, please fill out the
+        contact form below.
+      </p>
+
+      <form class="formulario_modal" action="#" method="post">
+        <label class="campo_modal">
+          <span>Name *</span>
+          <input type="text" name="nombre" required>
+        </label>
+
+        <label class="campo_modal">
+          <span>E-mail *</span>
+          <input type="email" name="correo" required>
+        </label>
+
+        <label class="campo_modal">
+          <span>Message *</span>
+          <textarea name="mensaje" rows="4" required></textarea>
+        </label>
+
+        <button type="submit" class="boton_enviar_modal">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+  $(function () {
+
+    $("#boton_modal").click(function () {
+      $("#modal").addClass("mostrar_modal");
+    });
+
+    $("#cerrar_modal").click(function () {
+      $("#modal").removeClass("mostrar_modal");
+    });
+
+    function mostrarPorTiempo() {
+      $("#modal").addClass("mostrar_modal");
+    }
+    setTimeout(mostrarPorTiempo, 5000);
+
+    var modal = document.getElementById("modal");
+    window.onclick = function (evento) {
+      if (evento.target === modal) {
+        $("#modal").removeClass("mostrar_modal");
+      }
+    };
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') {
+        $("#modal").removeClass("mostrar_modal");
+      }
+    });
+
+    function alHacerScroll() {
+      var desplazamiento = window.scrollY || window.pageYOffset;
+      if (desplazamiento > 600) {
+        $("#modal").addClass("mostrar_modal");
+        window.removeEventListener('scroll', alHacerScroll);
+      }
+    }
+    window.addEventListener('scroll', alHacerScroll);
+
+  });
+  </script>
+
+</body>
+</html>

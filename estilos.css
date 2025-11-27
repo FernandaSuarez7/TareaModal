@@ -1,0 +1,305 @@
+:root {
+  --color-encabezado: #f7f0dd;
+  --color-fondo-izquierda: #ffffff;
+  --color-fondo-derecha: #f5f5f5;
+  --color-texto-principal: #444444;
+  --color-texto-suave: #777777;
+  --color-primario: #f56d67;
+  --color-borde-boton: #e3c7ab;
+  --color-fondo-modal: #ffffff;
+  --color-sombra-modal: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-texto-principal);
+  background-color: #ffffff;
+}
+
+.ancho {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.encabezado {
+  background-color: var(--color-encabezado);
+}
+
+.barra_superior {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo_sitio img {
+  display: block;
+  max-width: 260px;
+}
+
+.seccion_equipo {
+  padding: 70px 0 70px;
+  background: linear-gradient(
+    to right,
+    var(--color-fondo-izquierda) 0%,
+    var(--color-fondo-izquierda) 50%,
+    var(--color-fondo-derecha) 50%,
+    var(--color-fondo-derecha) 100%
+  );
+}
+
+.seccion_equipo_contenido {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+}
+
+.columna_texto {
+  padding: 10px 60px 10px 10px;
+}
+
+.texto_pequeno {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  color: #b7aa8b;
+  margin-bottom: 10px;
+}
+
+.titulo_principal {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 34px;
+  color: #424242;
+  margin-bottom: 18px;
+}
+
+.parrafo_intro {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.parrafo_cuerpo {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-texto-suave);
+  margin-bottom: 10px;
+}
+
+.boton_modal {
+  margin-top: 28px;
+  padding: 11px 28px;
+  border-radius: 30px;
+  border: 2px solid var(--color-borde-boton);
+  background-color: transparent;
+  color: var(--color-primario);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boton_modal .icono_modal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--color-borde-boton);
+}
+
+.boton_modal i {
+  font-size: 13px;
+}
+
+.columna_personas {
+  padding: 50px 70px 40px 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.tarjeta_persona {
+  text-align: center;
+}
+
+.contenedor_foto {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.foto_persona {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nombre_persona {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 18px;
+  color: var(--color-primario);
+  margin-bottom: 4px;
+}
+
+.cargo_persona {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+  margin-bottom: 16px;
+}
+
+.redes_persona {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.icono_red {
+  color: var(--color-texto-principal);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.icono_red:hover {
+  color: var(--color-primario);
+}
+
+.boton_contacto {
+  border: none;
+  border-radius: 30px;
+  padding: 11px 36px;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.franja_inferior {
+  height: 70px;
+  background-color: var(--color-primario);
+}
+
+.fondo_modal {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-sombra-modal);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 999;
+}
+
+.fondo_modal.mostrar_modal {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ventana_modal {
+  position: relative;
+  max-width: 540px;
+  width: 90%;
+  background-color: var(--color-fondo-modal);
+  padding: 30px 30px 26px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.boton_cerrar_modal {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 26px;
+  height: 26px;
+  background: #555555;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boton_cerrar_modal:hover {
+  background: #777777;
+}
+
+.titulo_modal {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.parrafo_modal {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+  margin-bottom: 20px;
+}
+
+.formulario_modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campo_modal span {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--color-texto-principal);
+}
+
+.campo_modal input,
+.campo_modal textarea {
+  width: 100%;
+  border-radius: 30px;
+  border: 1px solid #e1e1e1;
+  padding: 10px 14px;
+  font-size: 13px;
+  outline: none;
+}
+
+.campo_modal textarea {
+  border-radius: 16px;
+  resize: vertical;
+  min-height: 110px;
+}
+
+.campo_modal input:focus,
+.campo_modal textarea:focus {
+  border-color: var(--color-primario);
+}
+
+.boton_enviar_modal {
+  margin-top: 8px;
+  align-self: flex-start;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 28px;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
